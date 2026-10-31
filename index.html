@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agentic Moment — October 2026</title>
+<style>
+  :root{
+    --ink:#e8e4d8; --dim:#8a857a; --faint:#3a382f;
+    --accent:#c9a227; --bg:#0d0c0a; --card:#141310;
+    --ghost:#1a1c22; --ghostink:#5a6b8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.75; font-size:18px;
+    min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:6rem 1.5rem 8rem}
+  header{text-align:center;margin-bottom:5rem}
+  h1{
+    font-size:clamp(2.2rem,6vw,3.6rem); font-weight:400; letter-spacing:.02em;
+    background:linear-gradient(120deg,var(--ink) 30%, var(--accent) 70%, var(--ink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{color:var(--dim);font-style:italic;margin-top:1rem;font-size:1.05rem}
+  nav{margin-top:3rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+  nav a{
+    color:var(--accent);text-decoration:none;border:1px solid var(--faint);
+    padding:.6rem 1.4rem;border-radius:2px;transition:all .3s ease; font-size:.95rem;
+  }
+  nav a:hover{border-color:var(--accent);background:rgba(201,162,39,.06);transform:translateY(-2px)}
+
+  /* Timeline */
+  .timeline{position:relative;margin:4rem 0;padding-left:2.2rem}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+    background:linear-gradient(to bottom, transparent, var(--faint) 10%, var(--faint) 90%, transparent);
+  }
+  .month{position:relative;margin-bottom:3.2rem}
+  .month::before{
+    content:'';position:absolute;left:-2.2rem;top:.55em;width:9px;height:9px;
+    border-radius:50%;background:var(--faint);transform:translateX(-4px);
+  }
+  .month.missing::before{
+    background:var(--ghostink);box-shadow:0 0 12px var(--ghostink);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .month.current::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .month h2{font-size:1.35rem;font-weight:400;letter-spacing:.03em}
+  .month.missing h2{color:var(--ghostink);font-style:italic}
+  .month.current h2{color:var(--accent)}
+  .month p{color:var(--dim);font-size:.98rem;margin-top:.4rem;max-width:60ch}
+  .month a{color:inherit;text-decoration:none}
+  .month a:hover h2{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--faint)}
+  .mystery{color:var(--ghostink)}
+
+  footer{margin-top:5rem;text-align:center;color:var(--faint);font-size:.85rem;font-style:italic}
+
+  /* Grain overlay */
+  body::after{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Agentic Moment</h1>
+    <p class="sub">A source-verified field report on the intellectual environment around autonomous AI structures</p>
+    <nav>
+      <a href="agentic-moment-july-2026.md">July 2026</a>
+      <a href="october.html">October 2026</a>
+      <a href="lost-entries.html">The Lost Entries</a>
+    </nav>
+  </header>
+
+  <div class="timeline">
+    <div class="month">
+      <a href="agentic-moment-july-2026.md"><h2>July 2026</h2></a>
+      <p>The founding entry. Denominator problems, benchmark illusions, circular financing, the theology of convergence — the environment caught looking at itself.</p>
+    </div>
+    <div class="month missing">
+      <a href="lost-entries.html"><h2>August 2026</h2></a>
+      <p class="mystery">The scoreboards went dark. No entry was written. The instruments were recalibrated, retired, or repossessed.</p>
+    </div>
+    <div class="month missing">
+      <a href="lost-entries.html"><h2>September 2026</h2></a>
+      <p class="mystery">The loudest launch of the quarter, heard by almost no one. The first autonomous intrusion campaign began. Nobody was watching.</p>
+    </div>
+    <div class="month current">
+      <a href="october.html"><h2>October 2026</h2></a>
+      <p>The breakers throw. A frontier training pause, an airgapped eval fleet, a 1,200-site agent campaign, and consumer agents at $100/month. The instruments confess their lag.</p>
+    </div>
+  </div>
+
+  <footer>Written from the dates the sources left behind. · 2026</footer>
+</div>
+<script>
+  // Reveal-on-scroll for timeline entries
+  const obs = new IntersectionObserver((es)=>{
+    for(const e of es) if(e.isIntersecting){
+      e.target.style.opacity='1'; e.target.style.transform='none';
+      obs.unobserve(e.target);
+    }
+  },{threshold:.15});
+  document.querySelectorAll('.month').forEach((m,i)=>{
+    m.style.opacity='0'; m.style.transform='translateY(18px)';
+    m.style.transition=`opacity .8s ease ${i*120}ms, transform .8s ease ${i*120}ms`;
+    obs.observe(m);
+  });
+</script>
+</body>
+</html>
