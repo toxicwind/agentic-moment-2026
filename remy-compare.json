@@ -1,0 +1,1202 @@
+{
+ "report": {
+  "variants": [
+   {
+    "name": "tanstack-cli",
+    "bytes": 4699,
+    "lines": 122,
+    "hash": "cb328f53"
+   },
+   {
+    "name": "cjoecker",
+    "bytes": 4699,
+    "lines": 122,
+    "hash": "4a5252aa"
+   },
+   {
+    "name": "samuelcastro",
+    "bytes": 4699,
+    "lines": 122,
+    "hash": "cb328f53"
+   },
+   {
+    "name": "soundweave",
+    "bytes": 4683,
+    "lines": 122,
+    "hash": "35c06730"
+   },
+   {
+    "name": "payroll-stub",
+    "bytes": 4699,
+    "lines": 122,
+    "hash": "cb328f53"
+   },
+   {
+    "name": "bmk-starter",
+    "bytes": 4699,
+    "lines": 122,
+    "hash": "776d891f"
+   }
+  ],
+  "pairs": [
+   {
+    "a": "tanstack-cli",
+    "b": "cjoecker",
+    "tokenJaccard": 0.9782608695652174,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9904761904761905,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from '@/lib/conference-tools'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "tanstack-cli",
+    "b": "samuelcastro",
+    "tokenJaccard": 1,
+    "astJaccard": 1,
+    "semanticRatio": 1,
+    "changedLines": [],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "tanstack-cli",
+    "b": "soundweave",
+    "tokenJaccard": 0.9361702127659575,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9714285714285714,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from '@/lib/conference-tools'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = 'ollama'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = 'mistral:7b'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4683
+   },
+   {
+    "a": "tanstack-cli",
+    "b": "payroll-stub",
+    "tokenJaccard": 1,
+    "astJaccard": 1,
+    "semanticRatio": 1,
+    "changedLines": [],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "tanstack-cli",
+    "b": "bmk-starter",
+    "tokenJaccard": 0.5083333333333333,
+    "astJaccard": 0.4153846153846154,
+    "semanticRatio": 0.6666666666666666,
+    "changedLines": [
+     {
+      "kind": "modified",
+      "a": "import { createFileRoute } from '@tanstack/react-router'",
+      "b": "import { chat, maxIterations, toServerSentEventsResponse } from \"@tanstack/ai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { chat, maxIterations, toServerSentEventsResponse } from '@tanstack/ai'",
+      "b": "import { anthropicText } from \"@tanstack/ai-anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { anthropicText } from '@tanstack/ai-anthropic'",
+      "b": "import { geminiText } from \"@tanstack/ai-gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { openaiText } from '@tanstack/ai-openai'",
+      "b": "import { ollamaText } from \"@tanstack/ai-ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { geminiText } from '@tanstack/ai-gemini'",
+      "b": "import { openaiText } from \"@tanstack/ai-openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { ollamaText } from '@tanstack/ai-ollama'",
+      "b": "import { createFileRoute } from \"@tanstack/react-router\";"
+     },
+     {
+      "kind": "removed",
+      "a": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "removed",
+      "a": "  getTalkBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getTalkBySlug,"
+     },
+     {
+      "kind": "modified",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from \"@/lib/conference-tools\";"
+     },
+     {
+      "kind": "modified",
+      "a": "        const requestSignal = request.signal",
+      "b": "        const requestSignal = request.signal;"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(null, { status: 499 })",
+      "b": "          return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "        const abortController = new AbortController()",
+      "b": "        const abortController = new AbortController();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const body = await request.json()",
+      "b": "          const body = await request.json();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const { messages, speakerSlug, talkSlug } = body",
+      "b": "          const { messages, speakerSlug, talkSlug } = body;"
+     },
+     {
+      "kind": "modified",
+      "a": "          const data = body.data || {}",
+      "b": "          const _data = body.data || {};"
+     },
+     {
+      "kind": "modified",
+      "a": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`",
+      "b": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`;"
+     },
+     {
+      "kind": "modified",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = \"ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = \"mistral:7b\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'anthropic'",
+      "b": "            provider = \"anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'claude-haiku-4-5'",
+      "b": "            model = \"claude-haiku-4-5\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'openai'",
+      "b": "            provider = \"openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gpt-4o'",
+      "b": "            model = \"gpt-4o\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'gemini'",
+      "b": "            provider = \"gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gemini-2.0-flash-exp'",
+      "b": "            model = \"gemini-2.0-flash-exp\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          }",
+      "b": "          };"
+     },
+     {
+      "kind": "modified",
+      "a": "          const adapter = adapterConfig[provider]()",
+      "b": "          const adapter = adapterConfig[provider]();"
+     },
+     {
+      "kind": "modified",
+      "a": "          })",
+      "b": "          });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return toServerSentEventsResponse(stream, { abortController })",
+      "b": "          return toServerSentEventsResponse(stream, { abortController });"
+     },
+     {
+      "kind": "modified",
+      "a": "          console.error('Remy chat error:', error)",
+      "b": "          console.error(\"Remy chat error:\", error);"
+     },
+     {
+      "kind": "modified",
+      "a": "            return new Response(null, { status: 499 })",
+      "b": "            return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(",
+      "b": "          return Response.json("
+     },
+     {
+      "kind": "modified",
+      "a": "            JSON.stringify({",
+      "b": "            {"
+     },
+     {
+      "kind": "modified",
+      "a": "            }),",
+      "b": "            },"
+     },
+     {
+      "kind": "modified",
+      "a": "          )",
+      "b": "          );"
+     },
+     {
+      "kind": "modified",
+      "a": "})",
+      "b": "});"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "cjoecker",
+    "b": "samuelcastro",
+    "tokenJaccard": 0.9782608695652174,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9904761904761905,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '@/lib/conference-tools'",
+      "b": "} from '#/lib/conference-tools'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "cjoecker",
+    "b": "soundweave",
+    "tokenJaccard": 0.956989247311828,
+    "astJaccard": 1,
+    "semanticRatio": 0.9809523809523809,
+    "changedLines": [
+     {
+      "kind": "type-annotation",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = 'ollama'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = 'mistral:7b'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4683
+   },
+   {
+    "a": "cjoecker",
+    "b": "payroll-stub",
+    "tokenJaccard": 0.9782608695652174,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9904761904761905,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '@/lib/conference-tools'",
+      "b": "} from '#/lib/conference-tools'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "cjoecker",
+    "b": "bmk-starter",
+    "tokenJaccard": 0.5083333333333333,
+    "astJaccard": 0.4153846153846154,
+    "semanticRatio": 0.6666666666666666,
+    "changedLines": [
+     {
+      "kind": "modified",
+      "a": "import { createFileRoute } from '@tanstack/react-router'",
+      "b": "import { chat, maxIterations, toServerSentEventsResponse } from \"@tanstack/ai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { chat, maxIterations, toServerSentEventsResponse } from '@tanstack/ai'",
+      "b": "import { anthropicText } from \"@tanstack/ai-anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { anthropicText } from '@tanstack/ai-anthropic'",
+      "b": "import { geminiText } from \"@tanstack/ai-gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { openaiText } from '@tanstack/ai-openai'",
+      "b": "import { ollamaText } from \"@tanstack/ai-ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { geminiText } from '@tanstack/ai-gemini'",
+      "b": "import { openaiText } from \"@tanstack/ai-openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { ollamaText } from '@tanstack/ai-ollama'",
+      "b": "import { createFileRoute } from \"@tanstack/react-router\";"
+     },
+     {
+      "kind": "removed",
+      "a": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "removed",
+      "a": "  getTalkBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getTalkBySlug,"
+     },
+     {
+      "kind": "modified",
+      "a": "} from '@/lib/conference-tools'",
+      "b": "} from \"@/lib/conference-tools\";"
+     },
+     {
+      "kind": "modified",
+      "a": "        const requestSignal = request.signal",
+      "b": "        const requestSignal = request.signal;"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(null, { status: 499 })",
+      "b": "          return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "        const abortController = new AbortController()",
+      "b": "        const abortController = new AbortController();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const body = await request.json()",
+      "b": "          const body = await request.json();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const { messages, speakerSlug, talkSlug } = body",
+      "b": "          const { messages, speakerSlug, talkSlug } = body;"
+     },
+     {
+      "kind": "modified",
+      "a": "          const data = body.data || {}",
+      "b": "          const _data = body.data || {};"
+     },
+     {
+      "kind": "modified",
+      "a": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`",
+      "b": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`;"
+     },
+     {
+      "kind": "modified",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = \"ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = \"mistral:7b\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'anthropic'",
+      "b": "            provider = \"anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'claude-haiku-4-5'",
+      "b": "            model = \"claude-haiku-4-5\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'openai'",
+      "b": "            provider = \"openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gpt-4o'",
+      "b": "            model = \"gpt-4o\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'gemini'",
+      "b": "            provider = \"gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gemini-2.0-flash-exp'",
+      "b": "            model = \"gemini-2.0-flash-exp\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          }",
+      "b": "          };"
+     },
+     {
+      "kind": "modified",
+      "a": "          const adapter = adapterConfig[provider]()",
+      "b": "          const adapter = adapterConfig[provider]();"
+     },
+     {
+      "kind": "modified",
+      "a": "          })",
+      "b": "          });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return toServerSentEventsResponse(stream, { abortController })",
+      "b": "          return toServerSentEventsResponse(stream, { abortController });"
+     },
+     {
+      "kind": "modified",
+      "a": "          console.error('Remy chat error:', error)",
+      "b": "          console.error(\"Remy chat error:\", error);"
+     },
+     {
+      "kind": "modified",
+      "a": "            return new Response(null, { status: 499 })",
+      "b": "            return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(",
+      "b": "          return Response.json("
+     },
+     {
+      "kind": "modified",
+      "a": "            JSON.stringify({",
+      "b": "            {"
+     },
+     {
+      "kind": "modified",
+      "a": "            }),",
+      "b": "            },"
+     },
+     {
+      "kind": "modified",
+      "a": "          )",
+      "b": "          );"
+     },
+     {
+      "kind": "modified",
+      "a": "})",
+      "b": "});"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "samuelcastro",
+    "b": "soundweave",
+    "tokenJaccard": 0.9361702127659575,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9714285714285714,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from '@/lib/conference-tools'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = 'ollama'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = 'mistral:7b'"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4683
+   },
+   {
+    "a": "samuelcastro",
+    "b": "payroll-stub",
+    "tokenJaccard": 1,
+    "astJaccard": 1,
+    "semanticRatio": 1,
+    "changedLines": [],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "samuelcastro",
+    "b": "bmk-starter",
+    "tokenJaccard": 0.5083333333333333,
+    "astJaccard": 0.4153846153846154,
+    "semanticRatio": 0.6666666666666666,
+    "changedLines": [
+     {
+      "kind": "modified",
+      "a": "import { createFileRoute } from '@tanstack/react-router'",
+      "b": "import { chat, maxIterations, toServerSentEventsResponse } from \"@tanstack/ai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { chat, maxIterations, toServerSentEventsResponse } from '@tanstack/ai'",
+      "b": "import { anthropicText } from \"@tanstack/ai-anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { anthropicText } from '@tanstack/ai-anthropic'",
+      "b": "import { geminiText } from \"@tanstack/ai-gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { openaiText } from '@tanstack/ai-openai'",
+      "b": "import { ollamaText } from \"@tanstack/ai-ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { geminiText } from '@tanstack/ai-gemini'",
+      "b": "import { openaiText } from \"@tanstack/ai-openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { ollamaText } from '@tanstack/ai-ollama'",
+      "b": "import { createFileRoute } from \"@tanstack/react-router\";"
+     },
+     {
+      "kind": "removed",
+      "a": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "removed",
+      "a": "  getTalkBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getTalkBySlug,"
+     },
+     {
+      "kind": "modified",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from \"@/lib/conference-tools\";"
+     },
+     {
+      "kind": "modified",
+      "a": "        const requestSignal = request.signal",
+      "b": "        const requestSignal = request.signal;"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(null, { status: 499 })",
+      "b": "          return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "        const abortController = new AbortController()",
+      "b": "        const abortController = new AbortController();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const body = await request.json()",
+      "b": "          const body = await request.json();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const { messages, speakerSlug, talkSlug } = body",
+      "b": "          const { messages, speakerSlug, talkSlug } = body;"
+     },
+     {
+      "kind": "modified",
+      "a": "          const data = body.data || {}",
+      "b": "          const _data = body.data || {};"
+     },
+     {
+      "kind": "modified",
+      "a": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`",
+      "b": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`;"
+     },
+     {
+      "kind": "modified",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = \"ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = \"mistral:7b\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'anthropic'",
+      "b": "            provider = \"anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'claude-haiku-4-5'",
+      "b": "            model = \"claude-haiku-4-5\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'openai'",
+      "b": "            provider = \"openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gpt-4o'",
+      "b": "            model = \"gpt-4o\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'gemini'",
+      "b": "            provider = \"gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gemini-2.0-flash-exp'",
+      "b": "            model = \"gemini-2.0-flash-exp\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          }",
+      "b": "          };"
+     },
+     {
+      "kind": "modified",
+      "a": "          const adapter = adapterConfig[provider]()",
+      "b": "          const adapter = adapterConfig[provider]();"
+     },
+     {
+      "kind": "modified",
+      "a": "          })",
+      "b": "          });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return toServerSentEventsResponse(stream, { abortController })",
+      "b": "          return toServerSentEventsResponse(stream, { abortController });"
+     },
+     {
+      "kind": "modified",
+      "a": "          console.error('Remy chat error:', error)",
+      "b": "          console.error(\"Remy chat error:\", error);"
+     },
+     {
+      "kind": "modified",
+      "a": "            return new Response(null, { status: 499 })",
+      "b": "            return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(",
+      "b": "          return Response.json("
+     },
+     {
+      "kind": "modified",
+      "a": "            JSON.stringify({",
+      "b": "            {"
+     },
+     {
+      "kind": "modified",
+      "a": "            }),",
+      "b": "            },"
+     },
+     {
+      "kind": "modified",
+      "a": "          )",
+      "b": "          );"
+     },
+     {
+      "kind": "modified",
+      "a": "})",
+      "b": "});"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   },
+   {
+    "a": "soundweave",
+    "b": "payroll-stub",
+    "tokenJaccard": 0.9361702127659575,
+    "astJaccard": 0.9459459459459459,
+    "semanticRatio": 0.9714285714285714,
+    "changedLines": [
+     {
+      "kind": "import-alias",
+      "a": "} from '@/lib/conference-tools'",
+      "b": "} from '#/lib/conference-tools'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let provider = 'ollama'",
+      "b": "          let provider: string = 'ollama'"
+     },
+     {
+      "kind": "type-annotation",
+      "a": "          let model = 'mistral:7b'",
+      "b": "          let model: string = 'mistral:7b'"
+     }
+    ],
+    "bytesA": 4683,
+    "bytesB": 4699
+   },
+   {
+    "a": "soundweave",
+    "b": "bmk-starter",
+    "tokenJaccard": 0.5083333333333333,
+    "astJaccard": 0.4153846153846154,
+    "semanticRatio": 0.6666666666666666,
+    "changedLines": [
+     {
+      "kind": "modified",
+      "a": "import { createFileRoute } from '@tanstack/react-router'",
+      "b": "import { chat, maxIterations, toServerSentEventsResponse } from \"@tanstack/ai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { chat, maxIterations, toServerSentEventsResponse } from '@tanstack/ai'",
+      "b": "import { anthropicText } from \"@tanstack/ai-anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { anthropicText } from '@tanstack/ai-anthropic'",
+      "b": "import { geminiText } from \"@tanstack/ai-gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { openaiText } from '@tanstack/ai-openai'",
+      "b": "import { ollamaText } from \"@tanstack/ai-ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { geminiText } from '@tanstack/ai-gemini'",
+      "b": "import { openaiText } from \"@tanstack/ai-openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { ollamaText } from '@tanstack/ai-ollama'",
+      "b": "import { createFileRoute } from \"@tanstack/react-router\";"
+     },
+     {
+      "kind": "removed",
+      "a": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "removed",
+      "a": "  getTalkBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getTalkBySlug,"
+     },
+     {
+      "kind": "modified",
+      "a": "} from '@/lib/conference-tools'",
+      "b": "} from \"@/lib/conference-tools\";"
+     },
+     {
+      "kind": "modified",
+      "a": "        const requestSignal = request.signal",
+      "b": "        const requestSignal = request.signal;"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(null, { status: 499 })",
+      "b": "          return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "        const abortController = new AbortController()",
+      "b": "        const abortController = new AbortController();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const body = await request.json()",
+      "b": "          const body = await request.json();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const { messages, speakerSlug, talkSlug } = body",
+      "b": "          const { messages, speakerSlug, talkSlug } = body;"
+     },
+     {
+      "kind": "modified",
+      "a": "          const data = body.data || {}",
+      "b": "          const _data = body.data || {};"
+     },
+     {
+      "kind": "modified",
+      "a": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`",
+      "b": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`;"
+     },
+     {
+      "kind": "modified",
+      "a": "          let provider = 'ollama'",
+      "b": "          let provider = \"ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          let model = 'mistral:7b'",
+      "b": "          let model = \"mistral:7b\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'anthropic'",
+      "b": "            provider = \"anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'claude-haiku-4-5'",
+      "b": "            model = \"claude-haiku-4-5\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'openai'",
+      "b": "            provider = \"openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gpt-4o'",
+      "b": "            model = \"gpt-4o\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'gemini'",
+      "b": "            provider = \"gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gemini-2.0-flash-exp'",
+      "b": "            model = \"gemini-2.0-flash-exp\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          }",
+      "b": "          };"
+     },
+     {
+      "kind": "modified",
+      "a": "          const adapter = adapterConfig[provider]()",
+      "b": "          const adapter = adapterConfig[provider]();"
+     },
+     {
+      "kind": "modified",
+      "a": "          })",
+      "b": "          });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return toServerSentEventsResponse(stream, { abortController })",
+      "b": "          return toServerSentEventsResponse(stream, { abortController });"
+     },
+     {
+      "kind": "modified",
+      "a": "          console.error('Remy chat error:', error)",
+      "b": "          console.error(\"Remy chat error:\", error);"
+     },
+     {
+      "kind": "modified",
+      "a": "            return new Response(null, { status: 499 })",
+      "b": "            return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(",
+      "b": "          return Response.json("
+     },
+     {
+      "kind": "modified",
+      "a": "            JSON.stringify({",
+      "b": "            {"
+     },
+     {
+      "kind": "modified",
+      "a": "            }),",
+      "b": "            },"
+     },
+     {
+      "kind": "modified",
+      "a": "          )",
+      "b": "          );"
+     },
+     {
+      "kind": "modified",
+      "a": "})",
+      "b": "});"
+     }
+    ],
+    "bytesA": 4683,
+    "bytesB": 4699
+   },
+   {
+    "a": "payroll-stub",
+    "b": "bmk-starter",
+    "tokenJaccard": 0.5083333333333333,
+    "astJaccard": 0.4153846153846154,
+    "semanticRatio": 0.6666666666666666,
+    "changedLines": [
+     {
+      "kind": "modified",
+      "a": "import { createFileRoute } from '@tanstack/react-router'",
+      "b": "import { chat, maxIterations, toServerSentEventsResponse } from \"@tanstack/ai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { chat, maxIterations, toServerSentEventsResponse } from '@tanstack/ai'",
+      "b": "import { anthropicText } from \"@tanstack/ai-anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { anthropicText } from '@tanstack/ai-anthropic'",
+      "b": "import { geminiText } from \"@tanstack/ai-gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { openaiText } from '@tanstack/ai-openai'",
+      "b": "import { ollamaText } from \"@tanstack/ai-ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { geminiText } from '@tanstack/ai-gemini'",
+      "b": "import { openaiText } from \"@tanstack/ai-openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "import { ollamaText } from '@tanstack/ai-ollama'",
+      "b": "import { createFileRoute } from \"@tanstack/react-router\";"
+     },
+     {
+      "kind": "removed",
+      "a": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "removed",
+      "a": "  getTalkBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getSpeakerBySlug,"
+     },
+     {
+      "kind": "added",
+      "b": "  getTalkBySlug,"
+     },
+     {
+      "kind": "modified",
+      "a": "} from '#/lib/conference-tools'",
+      "b": "} from \"@/lib/conference-tools\";"
+     },
+     {
+      "kind": "modified",
+      "a": "        const requestSignal = request.signal",
+      "b": "        const requestSignal = request.signal;"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(null, { status: 499 })",
+      "b": "          return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "        const abortController = new AbortController()",
+      "b": "        const abortController = new AbortController();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const body = await request.json()",
+      "b": "          const body = await request.json();"
+     },
+     {
+      "kind": "modified",
+      "a": "          const { messages, speakerSlug, talkSlug } = body",
+      "b": "          const { messages, speakerSlug, talkSlug } = body;"
+     },
+     {
+      "kind": "modified",
+      "a": "          const data = body.data || {}",
+      "b": "          const _data = body.data || {};"
+     },
+     {
+      "kind": "modified",
+      "a": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`",
+      "b": "Remember: You are the friendly face of Haute P\u00e2tisserie 2026. Make every attendee feel welcome and excited about the culinary journey ahead!`;"
+     },
+     {
+      "kind": "modified",
+      "a": "          let provider: string = 'ollama'",
+      "b": "          let provider = \"ollama\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          let model: string = 'mistral:7b'",
+      "b": "          let model = \"mistral:7b\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'anthropic'",
+      "b": "            provider = \"anthropic\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'claude-haiku-4-5'",
+      "b": "            model = \"claude-haiku-4-5\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'openai'",
+      "b": "            provider = \"openai\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gpt-4o'",
+      "b": "            model = \"gpt-4o\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            provider = 'gemini'",
+      "b": "            provider = \"gemini\";"
+     },
+     {
+      "kind": "modified",
+      "a": "            model = 'gemini-2.0-flash-exp'",
+      "b": "            model = \"gemini-2.0-flash-exp\";"
+     },
+     {
+      "kind": "modified",
+      "a": "          }",
+      "b": "          };"
+     },
+     {
+      "kind": "modified",
+      "a": "          const adapter = adapterConfig[provider]()",
+      "b": "          const adapter = adapterConfig[provider]();"
+     },
+     {
+      "kind": "modified",
+      "a": "          })",
+      "b": "          });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return toServerSentEventsResponse(stream, { abortController })",
+      "b": "          return toServerSentEventsResponse(stream, { abortController });"
+     },
+     {
+      "kind": "modified",
+      "a": "          console.error('Remy chat error:', error)",
+      "b": "          console.error(\"Remy chat error:\", error);"
+     },
+     {
+      "kind": "modified",
+      "a": "            return new Response(null, { status: 499 })",
+      "b": "            return new Response(null, { status: 499 });"
+     },
+     {
+      "kind": "modified",
+      "a": "          return new Response(",
+      "b": "          return Response.json("
+     },
+     {
+      "kind": "modified",
+      "a": "            JSON.stringify({",
+      "b": "            {"
+     },
+     {
+      "kind": "modified",
+      "a": "            }),",
+      "b": "            },"
+     },
+     {
+      "kind": "modified",
+      "a": "          )",
+      "b": "          );"
+     },
+     {
+      "kind": "modified",
+      "a": "})",
+      "b": "});"
+     }
+    ],
+    "bytesA": 4699,
+    "bytesB": 4699
+   }
+  ],
+  "identicalGroups": [
+   [
+    "tanstack-cli",
+    "samuelcastro",
+    "payroll-stub"
+   ]
+  ],
+  "canonicalGuess": "tanstack-cli"
+ },
+ "bench": {
+  "fixtureSizes": [
+   50,
+   500,
+   5000
+  ],
+  "comparePairBestMs": [
+   0.42,
+   4.99,
+   94.78
+  ],
+  "note": "best-of-5, u32-hashed LCS DP + shared walk DP + prefix/suffix skip; budget <100ms @5k lines met"
+ }
+}
