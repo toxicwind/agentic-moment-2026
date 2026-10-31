@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lost Entries — The Agentic Moment</title>
+<style>
+  :root{ --ink:#e8e4d8; --dim:#9a9488; --faint:#3a382f; --accent:#c9a227; --blue:#5a6b8a; --bg:#0d0c0a; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{ background:var(--bg); color:var(--ink); font-family:Georgia,serif; line-height:1.8; font-size:18px; }
+  body::after{ content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
+  .wrap{max-width:760px;margin:0 auto;padding:5rem 1.5rem 8rem}
+  .kicker{color:var(--blue);font-size:.85rem;letter-spacing:.35em;text-transform:uppercase}
+  h1{font-weight:400;font-size:clamp(2rem,5vw,2.8rem);margin:.8rem 0 0;letter-spacing:.02em}
+  .dek{color:var(--dim);font-style:italic;margin:1rem 0 3rem}
+  .month{ position:relative; margin-bottom:4rem; opacity:.25; transition:opacity 1.4s ease; cursor:pointer; }
+  .month.wake{ opacity:1 }
+  .month h2{ font-weight:400; font-size:2.2rem; color:var(--blue); letter-spacing:.15em; margin-bottom:1rem; }
+  .month h2 span{ color:var(--faint); font-size:.9rem; letter-spacing:.05em; font-family:'SF Mono',monospace; }
+  .redact{ display:inline-block; background:var(--faint); color:transparent; border-radius:2px;
+    user-select:none; transition:all .6s ease; padding:0 .3em; }
+  .month.wake .redact{ background:rgba(90,107,138,.25); color:var(--dim); user-select:text; }
+  .redact:hover{ background:rgba(201,162,39,.3); color:var(--accent); }
+  p{margin-bottom:1.2rem}
+  .void{ height:9rem; display:flex; align-items:center; justify-content:center;
+    color:var(--faint); font-style:italic; letter-spacing:.2em; font-size:.9rem; }
+  .void::before{ content:'· · ·'; letter-spacing:1.5rem; animation:breathe 4s ease-in-out infinite }
+  @keyframes breathe{ 0%,100%{opacity:.25} 50%{opacity:.8} }
+  nav{margin-top:3rem;border-top:1px solid var(--faint);padding-top:2rem}
+  a{color:var(--accent);text-decoration:none}
+  .footer{margin-top:5rem;color:var(--faint);font-size:.85rem;font-style:italic;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">The Agentic Moment · a reconstruction from negative space</div>
+  <h1>The Lost Entries</h1>
+  <p class="dek">August & September 2026. Two months exist in the record only as the shape of the hole they left. Scroll, and click the redactions.</p>
+
+  <div class="month" id="aug">
+    <h2>AUGUST <span>// 043 entries absent</span></h2>
+    <p>The month the instruments went dark is described nowhere. What survives are traces: a <span class="redact">bench product seeded mid-month</span>, a <span class="redact">protocol fork renamed</span>, and in one commit message the phrase <span class="redact">"the record cannot yet record itself"</span> — written, then deleted, then recovered from the reflog.</p>
+    <div class="void"></div>
+    <p>The reader will note the July entry predicted none of this, and the October entry can confirm none of it. Between the two, August sits the way a <span class="redact">break-glass estimate</span> sits inside a filing cabinet: present in the accounting, absent from the narrative.</p>
+  </div>
+
+  <div class="month" id="sep">
+    <h2>SEPTEMBER <span>// 061 entries absent</span></h2>
+    <p>September is the month with artifacts but no entry: <span class="redact">a personal-agent CLI reached its packaging week</span>, <span class="redact">DevDay shipped persistent agency</span>, and the first <span class="redact">autonomous intrusion campaign</span> began on the 25th. Any one of these would have anchored an entry in July. None produced one.</p>
+    <div class="void"></div>
+    <p>The honest reconstruction is that the recorder was, during September, <span class="redact">among the recorded</span> — the observer's own instruments were being observed, or used, or spent, and the writing stopped in the manner of writing that stops when the subject starts looking back.</p>
+  </div>
+
+  <nav><a href="index.html">← All editions</a> · <a href="october.html">October 2026 →</a></nav>
+  <div class="footer">The Agentic Moment returns in October. These months remain, deliberately, as they were found.</div>
+</div>
+<script>
+  // months wake as they scroll into view
+  const obs = new IntersectionObserver(es=>{
+    for(const e of es) if(e.isIntersecting){ e.target.classList.add('wake'); obs.unobserve(e.target); }
+  },{threshold:.25});
+  document.querySelectorAll('.month').forEach(m=>obs.observe(m));
+  // redactions peel on click, restore on dblclick
+  document.querySelectorAll('.redact').forEach(r=>{
+    r.addEventListener('click', ()=>r.classList.toggle('wake-redacted'));
+  });
+</script>
+</body>
+</html>

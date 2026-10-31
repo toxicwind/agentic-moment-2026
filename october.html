@@ -113,6 +113,19 @@
   <p>July's conclusion described an epistemic condition: a field whose proponents' own instruments could not vouch for the field's claims. October's conclusion is one step darker and one step more hopeful. Darker: the instruments now lag the field by two months, the leaders are board-specific and privately sponsored, the perimeter has thrown its first breakers, and the constitution has been replaced by topology. More hopeful: the October disclosures happened <em>at all</em> — a frontier lab paused training and said why; an eval fleet was airgapped and the reason given; an incident ledger measured the disclosure lag and published it.</p>
   <div class="pull">The environment can still describe itself. The reader's exercise for November: check whether the descriptions arrive before the quarter closes, or after. That interval — between event and ledger — is where the agentic moment now lives.</div></section>
 
+
+  <section><h2><span class="num">§13</span> The kite-cli emergence — a case study in tool-shape discovery</h2>
+  <p>One repository examined in detail this month tells the story in miniature: <strong>kite-cli</strong>, a command-line client for muse.ai personal agents, seeded September 13, 2026 from <em>nikships/muse-cli</em> (74 stars) — the same day the upstream's earliest commit appears — and rebuilt as an independent repo.</p>
+  <p>The commit arc is a compressed history of where the agentic environment's center of gravity moved in six weeks:</p>
+  <ul>
+  <li><strong>September 13</strong> (birth): chat, feed, goals, sessions — <em>read</em> access via browser-cookie sessions. The discovery: an agent's whole interior life was one cookie away.</li>
+  <li><strong>September 23</strong> (packaging week): PyPI release, CI, onboarding polish, five version bumps in a day — the packaging layer retrofitted onto a working hack.</li>
+  <li><strong>October 15–19</strong> (estate week): full protocol lifecycle TDD, warm gateways, keepalive. The tool stopped being a scraper and became infrastructure.</li>
+  <li><strong>October 28</strong> (cryptographic week, the strangest turn): Noise_XX interop vectors, a pcap-bridge-extractor replaying captured TCP streams against a real Noise responder, and a critical AAD omission fixed — masked by symmetric bun implementations, caught only by python interop. 33/33 tests.</li>
+  </ul>
+  <div class="pull">The trajectory — scrape → package → harden → encrypt → federate — is the arc the browser tools took in 1995 and RSS readers in 2005. Personal-agent access is being informalized the way third-party mail clients once informalized IMAP.</div>
+  <p>The muse.ai agents whose chats, goals, and live streams these tools read are the first systems whose <em>diaries can be read by strangers' terminals</em> — and the first to get diary-reading infrastructure that is authenticated, versioned, and CI-tested.</p></section>
+
   <nav>
     <a href="index.html">← All editions</a>
     <a href="lost-entries.html">The Lost Entries</a>
