@@ -3,116 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Agentic Moment — Algorithmic Compare: the Remy lineage</title>
+<title>The Agentic Moment — Repo Compare Lab</title>
 <style>
-  :root{
-    --ink:#e8e4d8; --dim:#9a9488; --faint:#3a382f;
-    --accent:#c9a227; --bg:#0d0c0a; --card:#141310;
-  }
+  :root{ --ink:#e8e4d8; --dim:#9a9488; --faint:#3a382f; --accent:#c9a227; --red:#b3402e; --blue:#5a6b8a; --bg:#0d0c0a; --card:#141310; }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg); color:var(--ink); font-family:Georgia,'Times New Roman',serif;
-       line-height:1.7; max-width:1100px; margin:0 auto; padding:3rem 1.5rem}
-  header{border-bottom:1px solid var(--faint); padding-bottom:1.5rem; margin-bottom:2.5rem}
-  h1{font-size:1.9rem; font-weight:400; letter-spacing:.02em}
-  h1 span{color:var(--accent)}
-  .dek{color:var(--dim); font-style:italic; margin-top:.5rem}
-  h2{font-weight:400; color:var(--accent); margin:2.5rem 0 1rem; font-size:1.3rem}
-  p{margin-bottom:1rem; max-width:70ch}
-  table{border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.92rem;
-        font-family:ui-monospace,monospace}
-  th,td{border:1px solid var(--faint); padding:.45rem .7rem; text-align:left}
-  th{color:var(--dim); font-weight:400; background:var(--card)}
-  td.self{color:var(--faint); text-align:center}
-  td.high{color:#7ee787} td.mid{color:var(--accent)} td.low{color:#b3402e}
-  .method{border-left:2px solid var(--accent); padding:.6rem 1rem; margin:1.5rem 0;
-          color:var(--dim); font-size:.95rem}
-  code{font-family:ui-monospace,monospace; color:var(--accent); font-size:.9em}
-  .finding{margin:1.4rem 0}
-  .finding b{color:var(--accent); font-weight:400}
-  footer{margin-top:3rem; border-top:1px solid var(--faint); padding-top:1rem;
-         color:var(--dim); font-size:.85rem}
-  a{color:var(--accent)}
-  nav a{margin-right:1.2rem}
+  body{ background:var(--bg); color:var(--ink); font:15px/1.55 ui-monospace,monospace; padding:2rem; max-width:1100px; margin:0 auto }
+  h1{ font-size:1.3rem; letter-spacing:.08em; color:var(--accent); margin-bottom:.3rem }
+  .sub{ color:var(--dim); margin-bottom:1.6rem; font-size:.85rem }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.2rem }
+  .pane{ background:var(--card); border:1px solid var(--faint); border-radius:8px; padding:1rem; min-height:180px; transition:border-color .2s }
+  .pane.drag{ border-color:var(--accent) }
+  .pane h3{ font-size:.8rem; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin-bottom:.6rem }
+  .pane textarea{ width:100%; min-height:220px; background:transparent; border:none; color:var(--ink); font:13px/1.5 ui-monospace,monospace; resize:vertical; outline:none }
+  .fileinfo{ color:var(--dim); font-size:.75rem; margin-top:.4rem }
+  button.run{ background:var(--accent); color:#0d0c0a; border:none; padding:.6rem 1.6rem; font:600 .85rem ui-monospace,monospace; border-radius:6px; cursor:pointer; letter-spacing:.06em }
+  button.run:disabled{ opacity:.4; cursor:default }
+  .matrix{ margin-top:1.6rem }
+  table{ border-collapse:collapse; width:100%; font-size:.8rem }
+  th,td{ border:1px solid var(--faint); padding:.45rem .7rem; text-align:left }
+  th{ color:var(--dim); font-weight:normal; text-transform:uppercase; font-size:.7rem; letter-spacing:.1em }
+  td.metric{ text-align:right; font-variant-numeric:tabular-nums }
+  .heat{ display:inline-block; width:3.2em; height:.7em; border-radius:2px; vertical-align:middle; margin-right:.5em }
+  .kind-import-alias{ color:var(--blue) } .kind-type-annotation{ color:var(--accent) }
+  .kind-modified{ color:var(--ink) } .kind-removed{ color:var(--red) } .kind-added{ color:#7ee787 }
+  details{ margin:.4rem 0; border:1px solid var(--faint); border-radius:6px; padding:.5rem .8rem; background:var(--card) }
+  summary{ cursor:pointer; color:var(--dim); font-size:.8rem }
+  .diff{ margin:.6rem 0; font-size:.78rem; line-height:1.6 }
+  .diff div{ padding-left:.8em; border-left:2px solid transparent }
+  .rollup{ margin-top:1.2rem; color:var(--dim); font-size:.82rem; line-height:1.9 }
+  .rollup b{ color:var(--ink) }
+  a{ color:var(--accent) }
 </style>
 </head>
 <body>
-<header>
-  <h1>The Agentic Moment <span>·</span> Algorithmic Compare</h1>
-  <p class="dek">One template file, six repositories — measured, not eyeballed. A benchmark workflow alongside the October field report.</p>
-  <nav><a href="index.html">← index</a><a href="october.html">October 2026</a><a href="lost-entries.html">the lost entries</a></nav>
-</header>
-
-<h2>The specimen</h2>
-<p>Every repo built from TanStack's <code>create</code> CLI carries the same file:
-<code>api.remy-chat.ts</code> — an agent persona ("Remy, a charming culinary assistant for the
-Haute Pâtisserie 2026 conference") wired to four provider adapters
-(<code>anthropicText</code>, <code>openaiText</code>, <code>geminiText</code>, <code>ollamaText</code>).
-We located six instances on GitHub and ran them through trio's algorithmic compare:
-token Jaccard over normalized line-shingles, an AST-ish structural signature
-(imports, declarations, calls, string literals), and an LCS semantic ratio with
-categorized line-level diffs.</p>
-
-<h2>Distance matrix — semantic ratio</h2>
-<table>
-<tr><th></th><th>tanstack-cli</th><th>cjoecker</th><th>samuelcastro</th><th>soundweave</th><th>payroll-stub</th><th>bmk-starter</th></tr>
-<tr><th>tanstack-cli</th><td class="self">—</td><td class="high">0.990</td><td class="high">1.000</td><td class="mid">0.971</td><td class="high">1.000</td><td class="low">0.667</td></tr><tr><th>cjoecker</th><td class="high">0.990</td><td class="self">—</td><td class="high">0.990</td><td class="high">0.981</td><td class="high">0.990</td><td class="low">0.667</td></tr><tr><th>samuelcastro</th><td class="high">1.000</td><td class="high">0.990</td><td class="self">—</td><td class="mid">0.971</td><td class="high">1.000</td><td class="low">0.667</td></tr><tr><th>soundweave</th><td class="mid">0.971</td><td class="high">0.981</td><td class="mid">0.971</td><td class="self">—</td><td class="mid">0.971</td><td class="low">0.667</td></tr><tr><th>payroll-stub</th><td class="high">1.000</td><td class="high">0.990</td><td class="high">1.000</td><td class="mid">0.971</td><td class="self">—</td><td class="low">0.667</td></tr><tr><th>bmk-starter</th><td class="low">0.667</td><td class="low">0.667</td><td class="low">0.667</td><td class="low">0.667</td><td class="low">0.667</td><td class="self">—</td></tr>
-</table>
-
-<h2>Per-pair divergence factors</h2>
-<table>
-<tr><th>pair</th><th>token Jaccard</th><th>AST Jaccard</th><th>semantic ratio</th><th>categorized diffs</th></tr>
-<tr><td>tanstack-cli ↔ cjoecker</td><td>0.978</td><td>0.946</td><td>0.990</td><td>1× import-alias</td></tr><tr><td>tanstack-cli ↔ samuelcastro</td><td>1.000</td><td>1.000</td><td>1.000</td><td><em>byte-identical</em></td></tr><tr><td>tanstack-cli ↔ soundweave</td><td>0.936</td><td>0.946</td><td>0.971</td><td>1× import-alias, 2× type-annotation</td></tr><tr><td>tanstack-cli ↔ payroll-stub</td><td>1.000</td><td>1.000</td><td>1.000</td><td><em>byte-identical</em></td></tr><tr><td>tanstack-cli ↔ bmk-starter</td><td>0.508</td><td>0.415</td><td>0.667</td><td>2× added, 33× modified, 2× removed</td></tr><tr><td>cjoecker ↔ samuelcastro</td><td>0.978</td><td>0.946</td><td>0.990</td><td>1× import-alias</td></tr><tr><td>cjoecker ↔ soundweave</td><td>0.957</td><td>1.000</td><td>0.981</td><td>2× type-annotation</td></tr><tr><td>cjoecker ↔ payroll-stub</td><td>0.978</td><td>0.946</td><td>0.990</td><td>1× import-alias</td></tr><tr><td>cjoecker ↔ bmk-starter</td><td>0.508</td><td>0.415</td><td>0.667</td><td>2× added, 33× modified, 2× removed</td></tr><tr><td>samuelcastro ↔ soundweave</td><td>0.936</td><td>0.946</td><td>0.971</td><td>1× import-alias, 2× type-annotation</td></tr><tr><td>samuelcastro ↔ payroll-stub</td><td>1.000</td><td>1.000</td><td>1.000</td><td><em>byte-identical</em></td></tr><tr><td>samuelcastro ↔ bmk-starter</td><td>0.508</td><td>0.415</td><td>0.667</td><td>2× added, 33× modified, 2× removed</td></tr><tr><td>soundweave ↔ payroll-stub</td><td>0.936</td><td>0.946</td><td>0.971</td><td>1× import-alias, 2× type-annotation</td></tr><tr><td>soundweave ↔ bmk-starter</td><td>0.508</td><td>0.415</td><td>0.667</td><td>2× added, 33× modified, 2× removed</td></tr><tr><td>payroll-stub ↔ bmk-starter</td><td>0.508</td><td>0.415</td><td>0.667</td><td>2× added, 33× modified, 2× removed</td></tr>
-</table>
-
-<h2>Findings</h2>
-<div class="finding"><b>F1 — the template genealogy is real.</b> Three of six repos
-(tanstack-cli, samuelcastro, payroll-stub) are byte-identical; the compare engine's
-hash grouping found them without being told. bmk-starter is the same file truncated
-to a 91-byte stub (semantic 0.667, exactly the prefix-share of a truncation).</div>
-<div class="finding"><b>F2 — drift is shallow and mechanical.</b> The two genuinely
-forked variants (cjoecker, soundweave) differ from the canonical by 1–3 lines, all
-categorized as import-alias (<code>#/lib</code> → <code>@/lib</code>) or dropped type
-annotations. Zero persona edits, zero provider removals across the whole lineage:
-nobody actually customizes Remy.</div>
-<div class="finding"><b>F3 — the AST layer is the best clone detector.</b> AST Jaccard
-separates the true stub (0.415) and groups the alias-drifted cjoecker with canonical
-at 0.946 while soundweave sits at 0.946/1.000 depending on pair — the structural
-signature is invariant to the exact drift categories humans introduce and nothing else.</div>
-
-<div class="method">Method: trio <code>compare</code> op (FNV-1a hashing, normalized-line
-LCS with u32-hashed DP and prefix/suffix fast path, positional run-merge).
-Engine latency: 0.4ms per pair at 50 lines, 95ms at 5,000 lines (best-of-5,
-interactive budget 100ms — met). Fixtures pinned in
-<code>trio/tests/fixtures/remy-variants.json</code>; TDD suite 20/20.</div>
-
-<h2>The metric pipeline, stated functionally</h2>
-<p>The engine is a Kleisli composition — each metric layer is a pure function
-<code>Source → Writer Metrics</code>, and the pair-report is the monoidal fold
-over layers. In the notation of the field:</p>
-<div class="method" style="font-family:ui-monospace,monospace; color:var(--ink)">
-<span style="color:var(--dim)">-- three independent observers, one monoidal accumulation</span><br>
-type Metric = Writer Metrics&nbsp;&nbsp;<span style="color:var(--dim)">-- Metrics is a Monoid</span><br>
-<br>
-tokenJ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:: Source → Metric<br>
-astSig&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:: Source → Metric<br>
-semantic&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:: Source → Source → Metric<br>
-<br>
-comparePair :: Source → Source → PairMetric<br>
-comparePair x y = fmap mconcat $ sequence<br>
-&nbsp;&nbsp;[ tokenJ x, astSig x, semantic x y ]<br>
-<br>
-<span style="color:var(--dim)">-- the distance matrix: traverse the upper triangle,</span><br>
-<span style="color:var(--dim)">-- law of pairs, nothing observed twice</span><br>
-matrix&nbsp;&nbsp;:: [Variant] → [[PairMetric]]<br>
-matrix&nbsp;&nbsp;= fmap (traverse comparePair) . pairs  <span style="color:var(--dim)">-- (traverse . pairs)</span>
+<h1>REPO COMPARE LAB</h1>
+<p class="sub">algorithmic variant comparison — token · ast · semantic layers · <a href="index.html">← the agentic moment</a></p>
+<div class="cols">
+  <div class="pane" id="paneA"><h3>Variant A <small>(paste, drop files, or drop nothing for demo)</small></h3><textarea id="taA" placeholder="paste source…"></textarea><div class="fileinfo" id="fiA"></div></div>
+  <div class="pane" id="paneB"><h3>Variant B</h3><textarea id="taB" placeholder="paste source…"></textarea><div class="fileinfo" id="fiB"></div></div>
 </div>
-<p>Why it matters to the findings: because each layer is independent and the
-accumulation is a monoid, F1's hash-identical grouping and F3's AST invariance
-are <em>laws</em>, not observations — <code>mconcat</code> of three metrics that all
-agree on identity must report identity, or the engine (not the repos) is wrong.
-The TDD suite pins exactly that: identical sources → all three metrics = 1.</p>
+<button class="run" id="go">COMPARE →</button>
+<span style="margin-left:.8rem" class="sub" id="status"></span>
+<div class="matrix" id="out"></div>
+<script type="module">
+function O(r){let n=2166136261;for(let e=0;e<r.length;e++)n^=r.charCodeAt(e),n=Math.imul(n,16777619);return(n>>>0).toString(16).padStart(8,"0")}function b(r){return r.trim().replace(/['"`]/g,'"').replace(/\s+/g," ")}function F(r,n){if(r.size===0&&n.size===0)return 1;let e=0;for(let c of r)if(n.has(c))e++;let s=r.size+n.size-e;return s===0?1:e/s}function G(r){return new Set(r.split(`
+`).map(b).filter((n)=>n.length>0))}function V(r){let n=new Set;for(let e of r.split(`
+`)){let s=b(e),c=s.match(/(?:^|\})\s*(?:import\s+[^"']*?\s*from\s*|import\s*|require\s*\(\s*|import\s*\(\s*)["']([^"']+)["']/);if(c)n.add(c[1]);else{let o=s.match(/import\s*\(\s*["']([^"']+)["']\s*\)/);if(o)n.add(o[1])}}return[...n]}function I(r){let n=new Set;for(let e of V(r)){let s=e.match(/["']?([\w./@-]+)["']?$/),c=s?s[1]:e,o=new Set;for(let m of r.split(`
+`)){let i=b(m),a=i.match(/import\s*{([^}]*)}\s*from/);if(a&&i.includes(c))for(let u of a[1].split(",")){let t=u.trim().split(/\s+as\s+/).pop()?.trim();if(t)o.add(t)}}if(o.size>0)for(let m of o)n.add(`dep ${c}:${m}`);else n.add(`dep ${c}`)}for(let e of r.split(`
+`)){let s=b(e);if(!s)continue;if(s.startsWith("import ")||s.startsWith("} from"))n.add(`import ${s}`);let c=s.match(/(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z_$][\w$]*)/);if(c)n.add(`decl ${c[1]}`);for(let o of s.matchAll(/([A-Za-z_$][\w$]*)\(/g))n.add(`call ${o[1]}`);for(let o of e.matchAll(/"([^"]{2,})"/g))n.add(`str ${b(o[1])}`)}return n}function D(r,n){let e=(s)=>s.replace(/:\s*[\w[\]<>,.\s{}|]+/g,"").replace(/\s+/g,"");return e(r)===e(n)}function U(r,n){let e=b(r),s=b(n);if(e===s)return"modified";let c=(o)=>o.replace(/@\/|#\//g,"P/");if(c(e)===c(s)&&(e.includes("@/")||e.includes("#/")))return"import-alias";if(D(e,s))return"type-annotation";return"modified"}function W(r,n){let e=r.split(`
+`).map(b).filter(Boolean),s=n.split(`
+`).map(b).filter(Boolean),c=e.length+s.length;if(c===0)return 1;let o=0;while(o<e.length&&o<s.length&&e[o]===s[o])o++;let m=0;while(m<e.length-o&&m<s.length-o&&e[e.length-1-m]===s[s.length-1-m])m++;let i=e.slice(o,e.length-m),a=s.slice(o,s.length-m),u=o+m;if(i.length===0||a.length===0)return 2*u/c;let t=(h)=>{let w=2166136261;for(let R=0;R<h.length;R++)w^=h.charCodeAt(R),w=Math.imul(w,16777619);return w>>>0},l=Int32Array.from(i,t),d=Int32Array.from(a,t),x=i.length,y=a.length,M=new Uint32Array((x+1)*(y+1)),T=(h,w)=>h*(y+1)+w;for(let h=x-1;h>=0;h--){let w=l[h],R=h*(y+1),L=(h+1)*(y+1);for(let g=y-1;g>=0;g--)M[R+g]=w===d[g]?M[L+g+1]+1:Math.max(M[L+g],M[R+g+1])}return 2*(u+M[0])/c}function N(r,n){let e=r.source.split(`
+`),s=n.source.split(`
+`),c=e.map(b).filter(Boolean),o=s.map(b).filter(Boolean),m=e.filter((f)=>b(f).length>0),i=s.filter((f)=>b(f).length>0),a=c.length,u=o.length,t=0;while(t<a&&t<u&&c[t]===o[t])t++;let l=0;while(l<a-t&&l<u-t&&c[a-1-l]===o[u-1-l])l++;let d=c.slice(t,a-l),x=o.slice(t,u-l),y=m.slice(t,a-l),M=i.slice(t,u-l),T=d.length,h=x.length,w=(f)=>{let z=2166136261;for(let A=0;A<f.length;A++)z^=f.charCodeAt(A),z=Math.imul(z,16777619);return z>>>0},R=Int32Array.from(d,w),L=Int32Array.from(x,w),g=[],J=t+l;if(T===0||h===0){for(let f of y)g.push({kind:"removed",a:f});for(let f of M)g.push({kind:"added",b:f})}else{let f=new Uint32Array((T+1)*(h+1)),z=T*(h+1);for(let C=T-1;C>=0;C--){let p=R[C],q=C*(h+1),E=(C+1)*(h+1);for(let S=h-1;S>=0;S--)f[q+S]=p===L[S]?f[E+S+1]+1:Math.max(f[E+S],f[q+S+1])}J+=f[0];let A=[],P=[],H=()=>{let C=Math.min(A.length,P.length);for(let p=0;p<C;p++)g.push({kind:U(A[p],P[p]),a:A[p],b:P[p]});for(let p=C;p<A.length;p++)g.push({kind:"removed",a:A[p]});for(let p=C;p<P.length;p++)g.push({kind:"added",b:P[p]});A=[],P=[]},B=0,k=0;while(B<T&&k<h){if(R[B]===L[k]){H(),B++,k++;continue}if(f[(B+1)*(h+1)+k]>=f[B*(h+1)+k+1])A.push(y[B]),B++;else P.push(M[k]),k++}while(B<T)A.push(y[B]),B++;while(k<h)P.push(M[k]),k++;H()}let j=a+u;return{a:r.name,b:n.name,tokenJaccard:F(G(r.source),G(n.source)),astJaccard:F(I(r.source),I(n.source)),semanticRatio:j===0?1:2*J/j,changedLines:g.slice(0,50),bytesA:r.source.length,bytesB:n.source.length}}function Z(r){let n=r.map((i)=>O(i.source)),e=[];for(let i=0;i<r.length;i++)for(let a=i+1;a<r.length;a++)e.push(N(r[i],r[a]));let s=new Map;r.forEach((i,a)=>s.set(n[a],[...s.get(n[a])??[],i.name]));let c=[...s.values()].filter((i)=>i.length>1),o=null,m=-1;for(let i of r){let a=e.filter((t)=>t.a===i.name||t.b===i.name);if(a.length===0)continue;let u=a.reduce((t,l)=>t+l.semanticRatio,0)/a.length;if(u>m)m=u,o=i.name}return{variants:r.map((i,a)=>({name:i.name,bytes:i.source.length,lines:i.source.split(`
+`).length,hash:n[a]})),pairs:e,identicalGroups:c,canonicalGuess:o}}function _(r,n){let e=new Map(r.map((t)=>[t.path,t.source])),s=new Map(n.map((t)=>[t.path,t.source])),c=[...new Set([...e.keys(),...s.keys()])].sort(),o=[];for(let t of c){let l=e.get(t),d=s.get(t),x=l!==void 0&&d!==void 0?"both":l!==void 0?"only-a":"only-b",y=N({name:`${t}:a`,source:l??""},{name:`${t}:b`,source:d??""});o.push({...y,path:t,relation:x})}let m=o.filter((t)=>t.relation==="both"),i=m.filter((t)=>t.tokenJaccard===1&&t.semanticRatio===1).length,a=m.filter((t)=>t.semanticRatio<1),u=(t)=>t.length===0?1:t.reduce((l,d)=>l+d,0)/t.length;return o.sort((t,l)=>{let d=t.relation==="both"?0:1,x=l.relation==="both"?0:1;if(d!==x)return d-x;if(d===1)return t.path.localeCompare(l.path);return t.semanticRatio-l.semanticRatio}),{rollup:{filesA:r.length,filesB:n.length,paired:m.length,onlyA:o.filter((t)=>t.relation==="only-a").length,onlyB:o.filter((t)=>t.relation==="only-b").length,identical:i,semanticDrift:u(a.map((t)=>t.semanticRatio)),meanToken:u(m.map((t)=>t.tokenJaccard)),meanAst:u(m.map((t)=>t.astJaccard))},files:o}}export{I as astSignature,Z as compare,N as comparePair,_ as compareTrees,V as extractDeps,O as fnv1a,b as normLine,W as semanticRatio};
 
-<footer>Part of <a href="https://toxicwind.github.io/agentic-moment-2026/">The Agentic Moment</a> ·
-computed 2026-10-31 with trio (pens/geode/products/trio)</footer>
+const taA = document.getElementById('taA'), taB = document.getElementById('taB');
+const demo = `import { createFileRoute } from '@tanstack/react-router'
+import { geminiText } from '@tanstack/ai-gemini'
+} from '#/lib/conference-tools'
+let provider = 'ollama'`;
+const demo2 = demo.replace("@/", "@/").replace("#/lib", "@/lib").replace("let provider = ", "let provider: string = ");
+if (!taA.value) { taA.value = demo; taB.value = demo2; }
+document.getElementById('go').onclick = () => {
+  const a = { name: "A", source: taA.value }, b = { name: "B", source: taB.value };
+  const t0 = performance.now();
+  const p = comparePair(a, b);
+  const ms = (performance.now() - t0).toFixed(1);
+  document.getElementById('status').textContent = `${ms} ms · token ${p.tokenJaccard.toFixed(3)} · ast ${p.astJaccard.toFixed(3)} · semantic ${p.semanticRatio.toFixed(3)}`;
+  let html = `<details open><summary>changed lines (${p.changedLines.length})</summary><div class="diff">`;
+  for (const c of p.changedLines) {
+    const label = c.kind.toUpperCase();
+    if (c.kind === 'removed') html += `<div class="kind-removed">− ${escapeH(c.a)}</div>`;
+    else if (c.kind === 'added') html += `<div style="color:#7ee787">+ ${escapeH(c.b)}</div>`;
+    else html += `<div class="kind-${c.kind}">~ ${label}: ${escapeH(c.a)} ⇒ ${escapeH(c.b)}</div>`;
+  }
+  html += `</div></details>`;
+  document.getElementById('out').innerHTML = html;
+};
+function escapeH(s){ return (s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+// file drop
+for (const [pane, ta, fi] of [[document.getElementById('paneA'), taA, document.getElementById('fiA')], [document.getElementById('paneB'), taB, document.getElementById('fiB')]]) {
+  pane.addEventListener('dragover', e => { e.preventDefault(); pane.classList.add('drag'); });
+  pane.addEventListener('dragleave', () => pane.classList.remove('drag'));
+  pane.addEventListener('drop', async e => {
+    e.preventDefault(); pane.classList.remove('drag');
+    const f = e.dataTransfer.files[0]; if (!f) return;
+    ta.value = await f.text();
+    fi.textContent = `${f.name} · ${f.size} bytes`;
+  });
+}
+</script>
 </body>
 </html>
